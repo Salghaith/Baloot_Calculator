@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "AOUN",
-    "slug": "AOUN_slug",
-    "version": "1.0.0",
+    "name": "حاسبة عون",
+    "slug": "rn-starter",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/aoun-logo.png",
     "userInterfaceStyle": "light",
@@ -12,7 +12,12 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "buildNumber": "2",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.salghaith.Aoun",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -20,7 +25,6 @@
         "backgroundColor": "#ffffff"
       }
     },
-    
     "extra": {
       "eas": {
         "projectId": "e2e7b3d9-003a-45d0-9676-eb482c8f7a31"

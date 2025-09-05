@@ -7,6 +7,7 @@ import {
   StatusBar,
   SafeAreaView,
   Image,
+  Alert,
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
@@ -16,7 +17,7 @@ const HomeScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar />
-      <View>
+      {/* <View>
         <View style={{ flexDirection: "row" }}>
           <MaterialCommunityIcons
             name="cards-spade"
@@ -41,13 +42,13 @@ const HomeScreen = ({ navigation }) => {
             color={iconsColor}
           />
         </View>
-      </View>
+      </View> */}
       <Image
         source={require("../../assets/aoun-logo.png")}
         style={styles.logo}
       />
 
-      <Text style={[styles.textStyle, styles.title]}>حاسبة عون</Text>
+      <Text style={[styles.textStyle, styles.title]}> </Text>
 
       <View style={[styles.buttonsContainer, { marginTop: 110 }]}>
         <TouchableOpacity
@@ -56,7 +57,16 @@ const HomeScreen = ({ navigation }) => {
         >
           <Text style={[styles.buttonText, styles.textStyle]}>بداية صكة</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.button, { marginTop: 60 }]}>
+        <TouchableOpacity
+          style={[styles.button]}
+          onPress={() => Alert.alert("قريبا", "هذه الميزة ستتوفر قريبا")}
+        >
+          <Text style={[styles.buttonText, styles.textStyle]}>دق الولد</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.button]}
+          onPress={() => Alert.alert("قريبا", "هذه الميزة ستتوفر قريبا")}
+        >
           <Text style={[styles.buttonText, styles.textStyle]}>السجل</Text>
         </TouchableOpacity>
       </View>
@@ -73,7 +83,7 @@ const styles = StyleSheet.create({
   logo: {
     width: 246,
     height: 185,
-    marginTop: 50,
+    marginTop: 80,
   },
   textStyle: { fontFamily: "Tajawal_700Bold", lineHeight: 45 },
   title: { fontSize: 36, color: "#4A9292", marginTop: 34 },
@@ -88,11 +98,12 @@ const styles = StyleSheet.create({
     // elevation: 5,
   },
   button: {
-    width: 280,
+    width: 330,
     height: 41,
     backgroundColor: "#4A9292",
     borderRadius: 8,
     alignItems: "center",
+    marginTop: 25,
   },
   buttonText: {
     fontSize: 24,

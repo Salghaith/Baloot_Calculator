@@ -9,6 +9,11 @@ import {
   TextInput,
   FlatList,
   Alert,
+  Keyboard,
+  TouchableWithoutFeedback,
+  KeyboardAvoidingView,
+  Pressable,
+  Platform,
 } from "react-native";
 import { EvilIcons } from "@expo/vector-icons";
 import { Feather } from "@expo/vector-icons";
@@ -70,6 +75,11 @@ const CalcScreen = () => {
       console.log("Error clearing storage:", error);
     }
   };
+  const convertToEnglishNumbers = (str) => {
+    return str.replace(/[\u0660-\u0669]/g, (c) => {
+      return String(c.charCodeAt(0) - 0x0660);
+    });
+  };
 
   const undoEntry = () => {
     if (data.length === 0) return;
@@ -85,9 +95,11 @@ const CalcScreen = () => {
     saveDataToStorage(updatedData);
     setTotalTeam1(totalTeam1 - lastItem.team1);
     setTotalTeam2(totalTeam2 - lastItem.team2);
+    Keyboard.dismiss();
   };
 
   const addNewEntry = (team1 = 0, team2 = 0) => {
+    if (team1 == 0 && team2 == 0) return;
     setTeam1Input(0);
     setTeam2Input(0);
 
@@ -104,6 +116,7 @@ const CalcScreen = () => {
     saveDataToStorage(updatedData);
     setTotalTeam1(totalTeam1 + team1);
     setTotalTeam2(totalTeam2 + team2);
+    Keyboard.dismiss();
     if (
       (newItem.total1 >= 152 || newItem.total2 >= 152) &&
       newItem.total1 !== newItem.total2
@@ -161,8 +174,15 @@ const CalcScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.undoButton} onPress={() => undoEntry()}>
-          <EvilIcons name="undo" size={30} style={{}} />
+        <TouchableOpacity
+          style={styles.undoButton}
+          onPress={() => undoEntry()}
+        >
+          <EvilIcons
+            name="undo"
+            size={30}
+            style={{}}
+          />
           <Text style={[styles.headerText, {}]}>تراجع</Text>
         </TouchableOpacity>
         <Image
@@ -174,83 +194,97 @@ const CalcScreen = () => {
           onPress={() => newGame()}
         >
           <Text style={[styles.headerText, { marginTop: 4 }]}>صكة جديدة</Text>
-          <Feather name="plus-square" size={27} style={{ marginLeft: 5 }} />
+          <Feather
+            name="plus-square"
+            size={27}
+            style={{ marginLeft: 5 }}
+          />
         </TouchableOpacity>
       </View>
 
-      <View style={styles.scoringContainer}>
-        <View style={styles.teamNames}>
-          <View style={{ flexDirection: "row" }}>
-            <View style={styles.nameContainer}>
-              <Text style={[styles.headerText]}>لــــــــنا</Text>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={styles.scoringContainer}>
+          <View style={styles.teamNames}>
+            <View style={{ flexDirection: "row" }}>
+              <View style={styles.nameContainer}>
+                <Text style={[styles.headerText]}>لــــــــنا</Text>
+              </View>
+              <View style={[styles.nameContainer, { marginLeft: 8 }]}>
+                <Text style={[styles.scoreText]}>{totalTeam1}</Text>
+              </View>
             </View>
-            <View style={[styles.nameContainer, { marginLeft: 8 }]}>
-              <Text style={[styles.headerText]}>{totalTeam1}</Text>
+            <View style={{ flexDirection: "row" }}>
+              <View style={styles.nameContainer}>
+                <Text style={[styles.scoreText]}>{totalTeam2}</Text>
+              </View>
+              <View style={[styles.nameContainer, { marginLeft: 8 }]}>
+                <Text style={[styles.headerText]}>لـهـــم</Text>
+              </View>
             </View>
-          </View>
-          <View style={{ flexDirection: "row" }}>
-            <View style={styles.nameContainer}>
-              <Text style={[styles.headerText]}>{totalTeam2}</Text>
-            </View>
-            <View style={[styles.nameContainer, { marginLeft: 8 }]}>
-              <Text style={[styles.headerText]}>لـهـــم</Text>
-            </View>
-          </View>
-        </View>
-
-        <View style={styles.quickScoringTabsContainer}>
-          <View style={styles.team}>
-            <TouchableOpacity
-              style={styles.quickScoringTabs}
-              onPress={() => addNewEntry(16)}
-            >
-              <Text style={styles.numbersText}>+16</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.quickScoringTabs, { marginTop: 8 }]}
-              onPress={() => addNewEntry(26)}
-            >
-              <Text style={styles.numbersText}>+26</Text>
-            </TouchableOpacity>
           </View>
 
-          <View style={styles.team}>
-            <TouchableOpacity
-              style={styles.quickScoringTabs}
-              onPress={() => addNewEntry(0, 16)}
-            >
-              <Text style={styles.numbersText}>+16</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.quickScoringTabs, { marginTop: 8 }]}
-              onPress={() => addNewEntry(0, 26)}
-            >
-              <Text style={styles.numbersText}>+26</Text>
-            </TouchableOpacity>
+          <View style={styles.quickScoringTabsContainer}>
+            <View style={styles.team}>
+              <TouchableOpacity
+                style={styles.quickScoringTabs}
+                onPress={() => addNewEntry(16)}
+              >
+                <Text style={styles.numbersText}>+16</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.quickScoringTabs, { marginTop: 8 }]}
+                onPress={() => addNewEntry(26)}
+              >
+                <Text style={styles.numbersText}>+26</Text>
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.team}>
+              <TouchableOpacity
+                style={styles.quickScoringTabs}
+                onPress={() => addNewEntry(0, 16)}
+              >
+                <Text style={styles.numbersText}>+16</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.quickScoringTabs, { marginTop: 8 }]}
+                onPress={() => addNewEntry(0, 26)}
+              >
+                <Text style={styles.numbersText}>+26</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View style={styles.inputFieldsContainer}>
+            <TextInput
+              style={[styles.inputField, styles.leftInput]}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="numeric"
+              maxLength={3}
+              value={team1Input !== 0 ? String(team1Input) : ""}
+              onChangeText={(text) => {
+                const englishText = convertToEnglishNumbers(text);
+                const numericValue = Number(englishText);
+                setTeam1Input(!isNaN(numericValue) ? numericValue : 0);
+              }}
+            />
+            <TextInput
+              style={[styles.inputField, styles.rightInput]}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="numeric"
+              maxLength={3}
+              value={team2Input !== 0 ? String(team2Input) : ""}
+              onChangeText={(text) => {
+                const englishText = convertToEnglishNumbers(text);
+                const numericValue = Number(englishText);
+                setTeam2Input(!isNaN(numericValue) ? numericValue : 0);
+              }}
+            />
           </View>
         </View>
-
-        <View style={styles.inputFieldsContainer}>
-          <TextInput
-            style={[styles.inputField, styles.leftInput]}
-            autoCapitalize="none"
-            autoCorrect={false}
-            keyboardType="numeric"
-            maxLength={3}
-            value={team1Input !== 0 ? String(team1Input) : ""}
-            onChangeText={(text) => setTeam1Input(text ? Number(text) : 0)}
-          />
-          <TextInput
-            style={[styles.inputField, styles.rightInput]}
-            autoCapitalize="none"
-            autoCorrect={false}
-            keyboardType="numeric"
-            maxLength={3}
-            value={team2Input !== 0 ? String(team2Input) : ""}
-            onChangeText={(text) => setTeam2Input(text ? Number(text) : 0)}
-          />
-        </View>
-      </View>
+      </TouchableWithoutFeedback>
       <TouchableOpacity
         style={styles.submitButton}
         onPress={() => addNewEntry(team1Input, team2Input)}
@@ -262,7 +296,7 @@ const CalcScreen = () => {
         <View style={styles.resultsContainer}>
           <FlatList
             ref={flatListRef}
-            style={{ width: "100%" }}
+            style={{ width: "100%", flex: 1 }}
             data={data}
             keyExtractor={(item) => item.id}
             renderItem={({ item }) => renderItem(item)}
@@ -296,13 +330,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   logo: {
-    height: 57,
+    height: 70,
     width: 77,
     marginLeft: "22%",
   },
   headerText: {
     fontFamily: "Tajawal_500Medium",
     fontSize: 18,
+  },
+  scoreText: {
+    fontFamily: "Tajawal_500Medium",
+    fontSize: 23,
   },
   scoringContainer: {
     width: "94%",
@@ -317,8 +355,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
   },
   nameContainer: {
-    height: 55,
-    width: 55,
+    height: 75,
+    width: 75,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "white",
@@ -357,6 +395,8 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     textAlign: "center",
+    fontFamily: "Tajawal_500Medium",
+    fontSize: 23,
   },
   leftInput: {
     borderBottomLeftRadius: 16,
