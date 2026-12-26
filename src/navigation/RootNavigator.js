@@ -11,7 +11,7 @@ import { ROUTES } from "./routes";
 
 const Stack = createStackNavigator();
 
-const RootNavigator = () => {
+const RootNavigator = ({ onReady }) => {
   const { colors } = useSettings();
 
   // Without this, dark themes flash white while moving between screens.
@@ -22,7 +22,7 @@ const RootNavigator = () => {
   };
 
   return (
-    <NavigationContainer theme={navigationTheme}>
+    <NavigationContainer theme={navigationTheme} onReady={onReady}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name={ROUTES.HOME} component={HomeScreen} />
         <Stack.Screen name={ROUTES.CALCULATOR} component={CalcScreen} />

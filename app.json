@@ -6,11 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/aoun-logo.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/aoun-logo.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "ios": {
       "buildNumber": "2",
       "supportsTablet": true,
@@ -31,6 +26,15 @@
       }
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/aoun-logo.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "imageWidth": 400
+        }
+      ],
       [
         "expo-image-picker",
         {
