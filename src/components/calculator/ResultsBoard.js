@@ -1,34 +1,39 @@
-import { FlatList, StyleSheet, View } from "react-native";
+import { FlatList, View } from "react-native";
 
 import { COLORS } from "../../constants/theme";
+import createResponsiveStyles from "../../utils/createResponsiveStyles";
 import RoundRow from "./RoundRow";
 
 /** Scrollable list of played rounds; `listRef` gives access to the list. */
-const ResultsBoard = ({ rounds, listRef }) => (
-  <View style={styles.board}>
-    <View style={styles.listContainer}>
-      <FlatList
-        ref={listRef}
-        style={styles.list}
-        data={rounds}
-        keyExtractor={(round) => round.id}
-        renderItem={({ item }) => <RoundRow round={item} />}
-        onContentSizeChange={() =>
-          listRef.current?.scrollToEnd({ animated: true })
-        }
-      />
-    </View>
-    <View style={styles.divider} />
-  </View>
-);
+const ResultsBoard = ({ rounds, listRef }) => {
+  const styles = useStyles();
 
-const styles = StyleSheet.create({
+  return (
+    <View style={styles.board}>
+      <View style={styles.listContainer}>
+        <FlatList
+          ref={listRef}
+          style={styles.list}
+          data={rounds}
+          keyExtractor={(round) => round.id}
+          renderItem={({ item }) => <RoundRow round={item} />}
+          onContentSizeChange={() =>
+            listRef.current?.scrollToEnd({ animated: true })
+          }
+        />
+      </View>
+      <View style={styles.divider} />
+    </View>
+  );
+};
+
+const useStyles = createResponsiveStyles((s) => ({
   board: {
     width: "90%",
-    height: "44%",
+    flex: 1,
     backgroundColor: COLORS.surface,
-    borderRadius: 17,
-    marginTop: 20,
+    borderRadius: s(17),
+    marginTop: s(20),
     flexDirection: "row",
     justifyContent: "center",
   },
@@ -42,12 +47,12 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: "94%",
-    width: 3,
+    width: s(3),
     backgroundColor: COLORS.primary,
-    marginVertical: 10,
-    borderRadius: 20,
+    marginVertical: s(10),
+    borderRadius: s(20),
     position: "absolute",
   },
-});
+}));
 
 export default ResultsBoard;

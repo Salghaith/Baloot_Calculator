@@ -1,61 +1,74 @@
 import { EvilIcons, Feather } from "@expo/vector-icons";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 
 import { CALCULATOR_STRINGS } from "../../constants/strings";
 import { FONTS } from "../../constants/theme";
+import createResponsiveStyles from "../../utils/createResponsiveStyles";
 
-const CalculatorHeader = ({ onUndo, onNewGame }) => (
-  <View style={styles.header}>
-    <TouchableOpacity style={styles.undoButton} onPress={onUndo}>
-      <EvilIcons name="undo" size={30} />
-      <Text style={styles.text}>{CALCULATOR_STRINGS.undo}</Text>
-    </TouchableOpacity>
-    <Image
-      source={require("../../../assets/aoun-logo.png")}
-      style={styles.logo}
-    />
-    <TouchableOpacity style={styles.newGameButton} onPress={onNewGame}>
-      <Text style={[styles.text, styles.newGameText]}>
-        {CALCULATOR_STRINGS.newGame}
-      </Text>
-      <Feather name="plus-square" size={27} style={styles.newGameIcon} />
-    </TouchableOpacity>
-  </View>
-);
+const CalculatorHeader = ({ onUndo, onNewGame }) => {
+  const styles = useStyles();
 
-const styles = StyleSheet.create({
+  return (
+    <View style={styles.header}>
+      <TouchableOpacity style={styles.undoButton} onPress={onUndo}>
+        <EvilIcons name="undo" size={styles.undoIcon.fontSize} />
+        <Text style={styles.text}>{CALCULATOR_STRINGS.undo}</Text>
+      </TouchableOpacity>
+      <Image
+        source={require("../../../assets/aoun-logo.png")}
+        style={styles.logo}
+      />
+      <TouchableOpacity style={styles.newGameButton} onPress={onNewGame}>
+        <Text style={[styles.text, styles.newGameText]}>
+          {CALCULATOR_STRINGS.newGame}
+        </Text>
+        <Feather
+          name="plus-square"
+          size={styles.newGameIcon.fontSize}
+          style={styles.newGameIcon}
+        />
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+const useStyles = createResponsiveStyles((s) => ({
   header: {
     flexDirection: "row",
-    marginTop: 8,
+    marginTop: s(8),
     alignItems: "center",
   },
   undoButton: {
-    height: 30,
+    height: s(30),
     flexDirection: "row",
     alignItems: "center",
   },
   logo: {
-    height: 70,
-    width: 77,
+    height: s(70),
+    width: s(77),
     marginLeft: "22%",
   },
   newGameButton: {
     marginLeft: "10%",
     flexDirection: "row",
     borderColor: "red",
-    height: 35,
+    height: s(35),
     alignItems: "center",
   },
   text: {
     fontFamily: FONTS.tajawalMedium,
-    fontSize: 18,
+    fontSize: s(18),
   },
   newGameText: {
-    marginTop: 4,
+    marginTop: s(4),
+  },
+  undoIcon: {
+    fontSize: s(30),
   },
   newGameIcon: {
-    marginLeft: 5,
+    fontSize: s(27),
+    marginLeft: s(5),
   },
-});
+}));
 
 export default CalculatorHeader;

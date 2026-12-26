@@ -1,41 +1,46 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { QUICK_SCORES } from "../../constants/game";
 import { COLORS, FONTS } from "../../constants/theme";
+import createResponsiveStyles from "../../utils/createResponsiveStyles";
 
 /** One team's column of one-tap score buttons. */
-const QuickScoreButtons = ({ onSelect }) => (
-  <View>
-    {QUICK_SCORES.map((score, index) => (
-      <TouchableOpacity
-        key={score}
-        style={[styles.button, index > 0 && styles.spacedButton]}
-        onPress={() => onSelect(score)}
-      >
-        <Text style={styles.text}>{`+${score}`}</Text>
-      </TouchableOpacity>
-    ))}
-  </View>
-);
+const QuickScoreButtons = ({ onSelect }) => {
+  const styles = useStyles();
 
-const styles = StyleSheet.create({
+  return (
+    <View>
+      {QUICK_SCORES.map((score, index) => (
+        <TouchableOpacity
+          key={score}
+          style={[styles.button, index > 0 && styles.spacedButton]}
+          onPress={() => onSelect(score)}
+        >
+          <Text style={styles.text}>{`+${score}`}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+};
+
+const useStyles = createResponsiveStyles((s) => ({
   button: {
     alignItems: "center",
     justifyContent: "center",
-    width: 88,
-    height: 41,
+    width: s(88),
+    height: s(41),
     backgroundColor: COLORS.primary,
-    marginHorizontal: 8,
-    borderRadius: 8,
+    marginHorizontal: s(8),
+    borderRadius: s(8),
   },
   spacedButton: {
-    marginTop: 8,
+    marginTop: s(8),
   },
   text: {
     fontFamily: FONTS.changaRegular,
-    fontSize: 18,
+    fontSize: s(18),
     color: COLORS.white,
   },
-});
+}));
 
 export default QuickScoreButtons;

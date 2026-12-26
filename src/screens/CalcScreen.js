@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
-import { Keyboard, SafeAreaView, StyleSheet } from "react-native";
+import { Keyboard } from "react-native";
 
+import Screen from "../components/Screen";
 import CalculatorHeader from "../components/calculator/CalculatorHeader";
 import ResultsBoard from "../components/calculator/ResultsBoard";
 import ScoringPanel from "../components/calculator/ScoringPanel";
 import SubmitButton from "../components/calculator/SubmitButton";
-import { COLORS } from "../constants/theme";
 import useGame from "../hooks/useGame";
 import { announceWinner, confirmNewGame, confirmUndo } from "../utils/dialogs";
 import { getWinner } from "../utils/scoring";
@@ -55,7 +55,7 @@ const CalcScreen = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <Screen>
       <CalculatorHeader
         onUndo={handleUndo}
         onNewGame={() => confirmNewGame(startNewGame)}
@@ -70,16 +70,8 @@ const CalcScreen = () => {
       />
       <SubmitButton onPress={() => handleAddScore(team1Input, team2Input)} />
       <ResultsBoard rounds={rounds} listRef={listRef} />
-    </SafeAreaView>
+    </Screen>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-    backgroundColor: COLORS.white,
-    flex: 1,
-  },
-});
 
 export default CalcScreen;
