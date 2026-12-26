@@ -1,72 +1,69 @@
 import { EvilIcons, Feather } from "@expo/vector-icons";
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { CALCULATOR_STRINGS } from "../../constants/strings";
 import { FONTS } from "../../constants/theme";
 import createResponsiveStyles from "../../utils/createResponsiveStyles";
+import Logo from "../Logo";
 
 const CalculatorHeader = ({ onUndo, onNewGame }) => {
   const styles = useStyles();
 
   return (
     <View style={styles.header}>
-      <TouchableOpacity style={styles.undoButton} onPress={onUndo}>
-        <EvilIcons name="undo" size={styles.undoIcon.fontSize} />
-        <Text style={styles.text}>{CALCULATOR_STRINGS.undo}</Text>
-      </TouchableOpacity>
-      <Image
-        source={require("../../../assets/aoun-logo.png")}
-        style={styles.logo}
-      />
-      <TouchableOpacity style={styles.newGameButton} onPress={onNewGame}>
-        <Text style={[styles.text, styles.newGameText]}>
-          {CALCULATOR_STRINGS.newGame}
-        </Text>
-        <Feather
-          name="plus-square"
-          size={styles.newGameIcon.fontSize}
-          style={styles.newGameIcon}
-        />
-      </TouchableOpacity>
+      <View style={[styles.side, styles.leftSide]}>
+        <TouchableOpacity style={styles.button} onPress={onUndo}>
+          <EvilIcons name="undo" style={styles.undoIcon} />
+          <Text style={styles.text}>{CALCULATOR_STRINGS.undo}</Text>
+        </TouchableOpacity>
+      </View>
+      <Logo style={styles.logo} />
+      <View style={[styles.side, styles.rightSide]}>
+        <TouchableOpacity style={styles.button} onPress={onNewGame}>
+          <Text style={styles.text}>{CALCULATOR_STRINGS.newGame}</Text>
+          <Feather name="plus-square" style={styles.newGameIcon} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
 
-const useStyles = createResponsiveStyles((s) => ({
+const useStyles = createResponsiveStyles(({ s, text, colors }) => ({
   header: {
+    width: "94%",
     flexDirection: "row",
     marginTop: s(8),
     alignItems: "center",
   },
-  undoButton: {
-    height: s(30),
+  side: {
+    flex: 1,
+  },
+  leftSide: {
+    alignItems: "flex-start",
+  },
+  rightSide: {
+    alignItems: "flex-end",
+  },
+  button: {
+    height: s(44),
     flexDirection: "row",
     alignItems: "center",
   },
   logo: {
     height: s(70),
     width: s(77),
-    marginLeft: "22%",
-  },
-  newGameButton: {
-    marginLeft: "10%",
-    flexDirection: "row",
-    borderColor: "red",
-    height: s(35),
-    alignItems: "center",
   },
   text: {
-    fontFamily: FONTS.tajawalMedium,
-    fontSize: s(18),
-  },
-  newGameText: {
-    marginTop: s(4),
+    ...text(FONTS.tajawalMedium, 18),
+    color: colors.text,
   },
   undoIcon: {
     fontSize: s(30),
+    color: colors.text,
   },
   newGameIcon: {
     fontSize: s(27),
+    color: colors.text,
     marginLeft: s(5),
   },
 }));

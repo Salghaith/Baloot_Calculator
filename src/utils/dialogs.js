@@ -1,6 +1,6 @@
-import { Alert } from "react-native";
+import { Alert, Linking } from "react-native";
 
-import { DIALOG_STRINGS, HOME_STRINGS, TEAM_NAMES } from "../constants/strings";
+import { DIALOG_STRINGS, TEAM_NAMES } from "../constants/strings";
 
 const showConfirmation = ({
   title,
@@ -30,5 +30,28 @@ export const announceWinner = (winner, onNewGame) =>
     onConfirm: onNewGame,
   });
 
-export const showComingSoon = () =>
-  Alert.alert(HOME_STRINGS.comingSoonTitle, HOME_STRINGS.comingSoonMessage);
+/** Explains that the camera isn't allowed, with a link to the settings. */
+export const showCameraDenied = () =>
+  Alert.alert(
+    DIALOG_STRINGS.cameraDeniedTitle,
+    DIALOG_STRINGS.cameraDeniedMessage,
+    [
+      { text: DIALOG_STRINGS.cancel, style: "cancel" },
+      {
+        text: DIALOG_STRINGS.openSettings,
+        onPress: () => Linking.openSettings(),
+      },
+    ]
+  );
+
+export const showCameraError = () =>
+  Alert.alert(
+    DIALOG_STRINGS.cameraErrorTitle,
+    DIALOG_STRINGS.cameraErrorMessage
+  );
+
+export const showSavePhotoError = () =>
+  Alert.alert(
+    DIALOG_STRINGS.savePhotoErrorTitle,
+    DIALOG_STRINGS.savePhotoErrorMessage
+  );

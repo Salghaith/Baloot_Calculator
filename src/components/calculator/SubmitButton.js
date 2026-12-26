@@ -1,7 +1,7 @@
 import { Text, TouchableOpacity } from "react-native";
 
 import { CALCULATOR_STRINGS } from "../../constants/strings";
-import { COLORS, FONTS } from "../../constants/theme";
+import { FONTS } from "../../constants/theme";
 import createResponsiveStyles from "../../utils/createResponsiveStyles";
 
 const SubmitButton = ({ onPress }) => {
@@ -14,21 +14,19 @@ const SubmitButton = ({ onPress }) => {
   );
 };
 
-const useStyles = createResponsiveStyles((s) => ({
+const useStyles = createResponsiveStyles(({ s, text, colors }) => ({
   button: {
     width: s(304),
     height: s(41),
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: s(8),
     marginTop: s(20),
   },
   text: {
-    color: COLORS.white,
-    fontFamily: FONTS.tajawalBold,
-    fontSize: s(24),
-    lineHeight: s(45),
+    color: colors.onPrimary,
+    ...text(FONTS.tajawalBold, 24),
   },
 }));
 

@@ -1,6 +1,6 @@
 import { Text, TouchableOpacity } from "react-native";
 
-import { COLORS, FONTS } from "../../constants/theme";
+import { FONTS } from "../../constants/theme";
 import createResponsiveStyles from "../../utils/createResponsiveStyles";
 
 const MenuButton = ({ title, onPress }) => {
@@ -13,20 +13,19 @@ const MenuButton = ({ title, onPress }) => {
   );
 };
 
-const useStyles = createResponsiveStyles((s) => ({
+const useStyles = createResponsiveStyles(({ s, f, text, colors }) => ({
   button: {
     width: s(330),
-    height: s(41),
-    backgroundColor: COLORS.primary,
+    height: f(41),
+    backgroundColor: colors.primary,
     borderRadius: s(8),
     alignItems: "center",
     marginTop: s(25),
   },
   text: {
-    fontFamily: FONTS.tajawalBold,
-    fontSize: s(24),
-    lineHeight: s(45),
-    color: COLORS.white,
+    ...text(FONTS.tajawalBold, 24),
+    lineHeight: f(45),
+    color: colors.onPrimary,
   },
 }));
 

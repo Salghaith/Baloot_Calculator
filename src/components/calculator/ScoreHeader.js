@@ -1,7 +1,8 @@
 import { Text, View } from "react-native";
 
 import { TEAM_NAMES } from "../../constants/strings";
-import { COLORS, FONTS } from "../../constants/theme";
+import { FONTS } from "../../constants/theme";
+import { useSettings } from "../../context/SettingsContext";
 import createResponsiveStyles from "../../utils/createResponsiveStyles";
 
 /** Team names on the outer edges, with each team's total beside its name. */
@@ -11,26 +12,47 @@ const ScoreHeader = ({ totals }) => {
   return (
     <View style={styles.container}>
       <View style={styles.team}>
-        <View style={styles.box}>
-          <Text style={styles.name}>{TEAM_NAMES.team1}</Text>
-        </View>
-        <View style={[styles.box, styles.secondBox]}>
-          <Text style={styles.total}>{totals.team1}</Text>
-        </View>
+        <TeamName name={TEAM_NAMES.team2} />
+        <TeamTotal total={totals.team2} />
       </View>
       <View style={styles.team}>
-        <View style={styles.box}>
-          <Text style={styles.total}>{totals.team2}</Text>
-        </View>
-        <View style={[styles.box, styles.secondBox]}>
-          <Text style={styles.name}>{TEAM_NAMES.team2}</Text>
-        </View>
+        <TeamTotal total={totals.team1} />
+        <TeamName name={TEAM_NAMES.team1} />
       </View>
     </View>
   );
 };
 
-const useStyles = createResponsiveStyles((s) => ({
+const TeamName = ({ name }) => {
+  const styles = useStyles();
+
+  return (
+    <View style={[styles.box, styles.nameBox]}>
+      <Text style={styles.name} numberOfLines={1}>
+        {name}
+      </Text>
+    </View>
+  );
+};
+
+const TeamTotal = ({ total }) => {
+  const styles = useStyles();
+  const { formatNumber } = useSettings();
+  const isLong = String(total).length > 3;
+
+  return (
+    <View style={[styles.box, styles.totalBox]}>
+      <Text
+        style={[styles.total, isLong && styles.longTotal]}
+        numberOfLines={1}
+      >
+        {formatNumber(total)}
+      </Text>
+    </View>
+  );
+};
+
+const useStyles = createResponsiveStyles(({ s, f, text, colors }) => ({
   container: {
     marginTop: s(8),
     flexDirection: "row",
@@ -39,25 +61,35 @@ const useStyles = createResponsiveStyles((s) => ({
   },
   team: {
     flexDirection: "row",
+    gap: s(8),
   },
   box: {
-    height: s(75),
-    width: s(75),
+    height: s(92),
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: COLORS.white,
+    paddingHorizontal: s(4),
+    backgroundColor: colors.box,
     borderRadius: s(8),
   },
-  secondBox: {
-    marginLeft: s(8),
+  nameBox: {
+    width: s(62),
+  },
+  totalBox: {
+    width: s(118),
   },
   name: {
-    fontFamily: FONTS.tajawalMedium,
-    fontSize: s(18),
+    ...text(FONTS.tajawalMedium, 18),
+    color: colors.text,
   },
   total: {
-    fontFamily: FONTS.tajawalMedium,
-    fontSize: s(23),
+    ...text(FONTS.tajawalBold, 44),
+    // Tajawal draws numbers above the middle of the line.
+    top: f(6.5),
+    color: colors.text,
+  },
+  longTotal: {
+    ...text(FONTS.tajawalBold, 27),
+    top: f(4),
   },
 }));
 

@@ -1,25 +1,29 @@
 import { Text, View } from "react-native";
 
-import { COLORS, FONTS } from "../../constants/theme";
-import createResponsiveStyles from "../../utils/createResponsiveStyles";
+import { useSettings } from "../context/SettingsContext";
+import createResponsiveStyles from "../utils/createResponsiveStyles";
 
 const TeamResult = ({ score, total, showTotal }) => {
   const styles = useStyles();
+  const { formatNumber } = useSettings();
 
   return (
     <View style={styles.team}>
-      <Text style={styles.number}>{score}</Text>
+      <Text style={styles.number}>{formatNumber(score)}</Text>
       {showTotal && (
         <>
           <View style={styles.separator} />
-          <Text style={styles.number}>{total}</Text>
+          <Text style={styles.number}>{formatNumber(total)}</Text>
         </>
       )}
     </View>
   );
 };
 
-/** One played round; the first round's total equals its score, so it's hidden. */
+/**
+ * One played round, with team 1 on the right. The first round's total equals
+ * its score, so it's hidden.
+ */
 const RoundRow = ({ round }) => {
   const styles = useStyles();
   const showTotal = round.id !== 1;
@@ -27,20 +31,20 @@ const RoundRow = ({ round }) => {
   return (
     <View style={styles.row}>
       <TeamResult
-        score={round.team1}
-        total={round.total1}
+        score={round.team2}
+        total={round.total2}
         showTotal={showTotal}
       />
       <TeamResult
-        score={round.team2}
-        total={round.total2}
+        score={round.team1}
+        total={round.total1}
         showTotal={showTotal}
       />
     </View>
   );
 };
 
-const useStyles = createResponsiveStyles((s) => ({
+const useStyles = createResponsiveStyles(({ s, numberText, colors }) => ({
   row: {
     marginBottom: s(5),
     flexDirection: "row",
@@ -51,14 +55,13 @@ const useStyles = createResponsiveStyles((s) => ({
     minWidth: s(50),
   },
   number: {
-    fontSize: s(24),
-    fontFamily: FONTS.changaRegular,
-    color: COLORS.primary,
+    ...numberText(24),
+    color: colors.accent,
   },
   separator: {
     width: s(50),
     height: 1,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.accent,
   },
 }));
 

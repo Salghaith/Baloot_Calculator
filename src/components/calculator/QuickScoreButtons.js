@@ -1,45 +1,44 @@
 import { Text, TouchableOpacity, View } from "react-native";
 
 import { QUICK_SCORES } from "../../constants/game";
-import { COLORS, FONTS } from "../../constants/theme";
+import { useSettings } from "../../context/SettingsContext";
 import createResponsiveStyles from "../../utils/createResponsiveStyles";
 
 /** One team's column of one-tap score buttons. */
 const QuickScoreButtons = ({ onSelect }) => {
   const styles = useStyles();
+  const { formatNumber } = useSettings();
 
   return (
-    <View>
-      {QUICK_SCORES.map((score, index) => (
+    <View style={styles.column}>
+      {QUICK_SCORES.map((score) => (
         <TouchableOpacity
           key={score}
-          style={[styles.button, index > 0 && styles.spacedButton]}
+          style={styles.button}
           onPress={() => onSelect(score)}
         >
-          <Text style={styles.text}>{`+${score}`}</Text>
+          <Text style={styles.text}>{formatNumber(`+${score}`)}</Text>
         </TouchableOpacity>
       ))}
     </View>
   );
 };
 
-const useStyles = createResponsiveStyles((s) => ({
+const useStyles = createResponsiveStyles(({ s, numberText, colors }) => ({
+  column: {
+    gap: s(8),
+  },
   button: {
     alignItems: "center",
     justifyContent: "center",
     width: s(88),
     height: s(41),
-    backgroundColor: COLORS.primary,
-    marginHorizontal: s(8),
+    backgroundColor: colors.primary,
     borderRadius: s(8),
   },
-  spacedButton: {
-    marginTop: s(8),
-  },
   text: {
-    fontFamily: FONTS.changaRegular,
-    fontSize: s(18),
-    color: COLORS.white,
+    ...numberText(18),
+    color: colors.onPrimary,
   },
 }));
 

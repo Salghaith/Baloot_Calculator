@@ -1,8 +1,7 @@
 import { FlatList, View } from "react-native";
 
-import { COLORS } from "../../constants/theme";
 import createResponsiveStyles from "../../utils/createResponsiveStyles";
-import RoundRow from "./RoundRow";
+import RoundRow from "../RoundRow";
 
 /** Scrollable list of played rounds; `listRef` gives access to the list. */
 const ResultsBoard = ({ rounds, listRef }) => {
@@ -12,6 +11,8 @@ const ResultsBoard = ({ rounds, listRef }) => {
     <View style={styles.board}>
       <View style={styles.listContainer}>
         <FlatList
+          // The board shrinks when a photo appears; keep the last round visible.
+          onLayout={() => listRef.current?.scrollToEnd({ animated: true })}
           ref={listRef}
           style={styles.list}
           data={rounds}
@@ -27,11 +28,11 @@ const ResultsBoard = ({ rounds, listRef }) => {
   );
 };
 
-const useStyles = createResponsiveStyles((s) => ({
+const useStyles = createResponsiveStyles(({ s, colors }) => ({
   board: {
     width: "90%",
     flex: 1,
-    backgroundColor: COLORS.surface,
+    backgroundColor: colors.surface,
     borderRadius: s(17),
     marginTop: s(20),
     flexDirection: "row",
@@ -48,7 +49,7 @@ const useStyles = createResponsiveStyles((s) => ({
   divider: {
     height: "94%",
     width: s(3),
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.accent,
     marginVertical: s(10),
     borderRadius: s(20),
     position: "absolute",

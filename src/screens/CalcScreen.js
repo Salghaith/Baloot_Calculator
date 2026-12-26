@@ -7,6 +7,7 @@ import ResultsBoard from "../components/calculator/ResultsBoard";
 import ScoringPanel from "../components/calculator/ScoringPanel";
 import SubmitButton from "../components/calculator/SubmitButton";
 import useGame from "../hooks/useGame";
+import useGamePhoto from "../hooks/useGamePhoto";
 import { announceWinner, confirmNewGame, confirmUndo } from "../utils/dialogs";
 import { getWinner } from "../utils/scoring";
 
@@ -15,6 +16,7 @@ const CalcScreen = () => {
   const [team1Input, setTeam1Input] = useState(0);
   const [team2Input, setTeam2Input] = useState(0);
   const { rounds, totals, addRound, undoLastRound, resetGame } = useGame();
+  const { photoUri, takePhoto, removePhoto } = useGamePhoto();
 
   const clearInputs = () => {
     setTeam1Input(0);
@@ -23,6 +25,7 @@ const CalcScreen = () => {
 
   const startNewGame = () => {
     clearInputs();
+    removePhoto();
     resetGame();
   };
 
@@ -67,6 +70,9 @@ const CalcScreen = () => {
         onChangeTeam1Input={setTeam1Input}
         onChangeTeam2Input={setTeam2Input}
         onAddScore={handleAddScore}
+        photoUri={photoUri}
+        onTakePhoto={takePhoto}
+        onRemovePhoto={removePhoto}
       />
       <SubmitButton onPress={() => handleAddScore(team1Input, team2Input)} />
       <ResultsBoard rounds={rounds} listRef={listRef} />

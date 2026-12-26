@@ -29,6 +29,23 @@
       "eas": {
         "projectId": "e2e7b3d9-003a-45d0-9676-eb482c8f7a31"
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "نستخدم الكاميرا لتصوير الأوراق أثناء الصكة.",
+          "photosPermission": "نستخدم ألبوم الصور لحفظ الصور التي تلتقطها.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "نستخدم ألبوم الصور لحفظ الصور التي تلتقطها.",
+          "savePhotosPermission": "نحفظ الصور التي تلتقطها أثناء الصكة في ألبومك."
+        }
+      ]
+    ]
   }
 }

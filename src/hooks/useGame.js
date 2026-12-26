@@ -1,18 +1,35 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { clearRounds, loadRounds, saveRounds } from "../services/gameStorage";
-import { createRound, EMPTY_TOTALS, subtractRound } from "../utils/scoring";
+import {
+  clearCurrentGame,
+  loadGameId,
+  loadRounds,
+  saveGameId,
+  saveRounds,
+} from "../services/gameStorage";
+import { removeGame, saveGame } from "../services/historyStorage";
+import {
+  createRound,
+  EMPTY_TOTALS,
+  getWinner,
+  subtractRound,
+} from "../utils/scoring";
 
 /** Owns the current game: its rounds, its totals and their persistence. */
 const useGame = () => {
   const [rounds, setRounds] = useState([]);
   const [totals, setTotals] = useState(EMPTY_TOTALS);
+  const gameId = useRef(null);
 
   useEffect(() => {
     const restoreGame = async () => {
-      const savedRounds = await loadRounds();
+      const [savedRounds, savedGameId] = await Promise.all([
+        loadRounds(),
+        loadGameId(),
+      ]);
       if (!savedRounds) return;
 
+      gameId.current = savedGameId;
       setRounds(savedRounds);
       if (savedRounds.length > 0) {
         const lastRound = savedRounds[savedRounds.length - 1];
@@ -26,9 +43,35 @@ const useGame = () => {
     restoreGame();
   }, []);
 
+  /**
+   * Keeps the history in step with the current game: it is there only while
+   * the game has a winner, so undoing the winning round takes it out again.
+   */
+  const updateHistory = (updatedRounds) => {
+    if (!gameId.current) {
+      gameId.current = String(Date.now());
+      saveGameId(gameId.current);
+    }
+
+    const lastRound = updatedRounds[updatedRounds.length - 1];
+    const winner = lastRound ? getWinner(lastRound) : null;
+
+    if (winner) {
+      saveGame({
+        id: gameId.current,
+        endedAt: Date.now(),
+        winner,
+        rounds: updatedRounds,
+      });
+    } else {
+      removeGame(gameId.current);
+    }
+  };
+
   const updateRounds = (updatedRounds) => {
     setRounds(updatedRounds);
     saveRounds(updatedRounds);
+    updateHistory(updatedRounds);
   };
 
   /** Adds a round and returns it. */
@@ -46,9 +89,10 @@ const useGame = () => {
   };
 
   const resetGame = () => {
+    gameId.current = null;
     setRounds([]);
     setTotals(EMPTY_TOTALS);
-    clearRounds();
+    clearCurrentGame();
   };
 
   return { rounds, totals, addRound, undoLastRound, resetGame };
