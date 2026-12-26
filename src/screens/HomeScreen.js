@@ -1,82 +1,40 @@
-import React from "react";
 import {
-  Text,
-  StyleSheet,
-  View,
-  TouchableOpacity,
-  StatusBar,
-  SafeAreaView,
   Image,
-  Alert,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-const HomeScreen = ({ navigation }) => {
-  let iconsSize = 40;
-  let iconsColor = "#4A9292";
-  return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar />
-      {/* <View>
-        <View style={{ flexDirection: "row" }}>
-          <MaterialCommunityIcons
-            name="cards-spade"
-            size={iconsSize}
-            color={iconsColor}
-          />
-          <MaterialCommunityIcons
-            name="cards-diamond-outline"
-            size={iconsSize}
-            color={iconsColor}
-          />
-        </View>
-        <View style={{ flexDirection: "row" }}>
-          <MaterialCommunityIcons
-            name="cards-club-outline"
-            size={iconsSize}
-            color={iconsColor}
-          />
-          <MaterialCommunityIcons
-            name="cards-heart"
-            size={iconsSize}
-            color={iconsColor}
-          />
-        </View>
-      </View> */}
-      <Image
-        source={require("../../assets/aoun-logo.png")}
-        style={styles.logo}
+import MenuButton from "../components/home/MenuButton";
+import { HOME_STRINGS } from "../constants/strings";
+import { COLORS, FONTS } from "../constants/theme";
+import { ROUTES } from "../navigation/routes";
+import { showComingSoon } from "../utils/dialogs";
+
+const HomeScreen = ({ navigation }) => (
+  <SafeAreaView style={styles.container}>
+    <StatusBar />
+    <Image source={require("../../assets/aoun-logo.png")} style={styles.logo} />
+
+    {/* Blank title: it only reserves space between the logo and the menu. */}
+    <Text style={styles.title}> </Text>
+
+    <View style={styles.menu}>
+      <MenuButton
+        title={HOME_STRINGS.startGame}
+        onPress={() => navigation.navigate(ROUTES.CALCULATOR)}
       />
-
-      <Text style={[styles.textStyle, styles.title]}> </Text>
-
-      <View style={[styles.buttonsContainer, { marginTop: 110 }]}>
-        <TouchableOpacity
-          style={[styles.button]}
-          onPress={() => navigation.navigate("Calculator")}
-        >
-          <Text style={[styles.buttonText, styles.textStyle]}>بداية صكة</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.button]}
-          onPress={() => Alert.alert("قريبا", "هذه الميزة ستتوفر قريبا")}
-        >
-          <Text style={[styles.buttonText, styles.textStyle]}>دق الولد</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.button]}
-          onPress={() => Alert.alert("قريبا", "هذه الميزة ستتوفر قريبا")}
-        >
-          <Text style={[styles.buttonText, styles.textStyle]}>السجل</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
-  );
-};
+      <MenuButton title={HOME_STRINGS.dealer} onPress={showComingSoon} />
+      <MenuButton title={HOME_STRINGS.history} onPress={showComingSoon} />
+    </View>
+  </SafeAreaView>
+);
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "white",
+    backgroundColor: COLORS.white,
     flex: 1,
     alignItems: "center",
   },
@@ -85,29 +43,15 @@ const styles = StyleSheet.create({
     height: 185,
     marginTop: 80,
   },
-  textStyle: { fontFamily: "Tajawal_700Bold", lineHeight: 45 },
-  title: { fontSize: 36, color: "#4A9292", marginTop: 34 },
-  buttonsContainer: {
-    // padding: 30,
-    // backgroundColor: "#F2F7F7",
-    // borderRadius: 10,
-    // shadowColor: "#000",
-    // shadowOffset: { width: 0, height: 5 },
-    // shadowOpacity: 0.3,
-    // shadowRadius: 10,
-    // elevation: 5,
+  title: {
+    fontFamily: FONTS.tajawalBold,
+    fontSize: 36,
+    lineHeight: 45,
+    color: COLORS.primary,
+    marginTop: 34,
   },
-  button: {
-    width: 330,
-    height: 41,
-    backgroundColor: "#4A9292",
-    borderRadius: 8,
-    alignItems: "center",
-    marginTop: 25,
-  },
-  buttonText: {
-    fontSize: 24,
-    color: "white",
+  menu: {
+    marginTop: 110,
   },
 });
 
